@@ -4,7 +4,7 @@ Name: test-ring0
 Group: System Environment/Kernel
 License: GPLv2
 Version: 2.0.1
-Release: 8%{?xsrel}.1%{?dist}
+Release: 8%{?xsrel}.2%{?dist}
 Summary: Ring0 Tests
 BuildRequires: module-init-tools, patch >= 2.5.4, bash >= 2.03, tar
 BuildRequires: bzip2, findutils, gzip, m4, make >= 3.78
@@ -14,6 +14,7 @@ BuildRequires: xen-libs-devel
 BuildRequires: elfutils-libelf-devel
 BuildRequires: dwarves
 %{?_cov_buildrequires}
+Requires: kernel-uname-r = %{kernel_version}
 Requires(post): /usr/sbin/depmod
 Source0: test-ring0-2.0.1.tar.gz
 Patch0: fix-pte-set-clear.patch
@@ -52,6 +53,10 @@ cd linux
 %{?_cov_results_package}
 
 %changelog
+* Fri Dec 18 2026 Gaëtan Lehmann <gaetan.lehmann@vates.tech> - 2.0.1-8.2
+- Rebuild against kernel 6.12.0-5, whose modules are in /lib/modules/6.12.0-5
+- Require the kernel the modules are built for
+
 * Mon Oct 12 2026 Baptiste Le Duc <baptiste.le-duc@vates.tech> - 2.0.1-8.1
 - Remove unused BuildRequires: perl (Yann Dirson)
 - Add BuildRequires: dwarves (Corentin Oparowski)
