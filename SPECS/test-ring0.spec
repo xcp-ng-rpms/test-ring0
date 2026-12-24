@@ -4,12 +4,12 @@ Name: test-ring0
 Group: System Environment/Kernel
 License: GPLv2
 Version: 1.0.7
-Release: 4%{?xsrel}%{?dist}
+Release: 4%{?xsrel}.0.kernelpreview.1%{?dist}
 Summary: Ring0 Tests
 BuildRequires: module-init-tools, patch >= 2.5.4, bash >= 2.03, sh-utils, tar
 BuildRequires: bzip2, findutils, gzip, m4, perl, make >= 3.78
 BuildRequires: gcc >= 2.96-98, binutils >= 2.12, redhat-rpm-config >= 8.0.32.1
-BuildRequires: kernel-devel
+BuildRequires: kernel-devel >= 4.19.325-cip137.8.0.46.16
 BuildRequires: elfutils-libelf-devel
 BuildRequires: xen-libs-devel
 %{?_cov_buildrequires}
@@ -49,6 +49,9 @@ cd linux
 %{?_cov_results_package}
 
 %changelog
+* Thu Dec 24 2026 Tu Dinh <ngoc-tu.dinh@vates.tech> - 1.0.7-4.0.kernelpreview.1
+* Rebuild for kernelpreview 4.19.325-cip137
+
 * Wed Feb 26 2025 Alex Brett <alex.brett@cloud.com> - 1.0.7-4
 - Rebuild
 
